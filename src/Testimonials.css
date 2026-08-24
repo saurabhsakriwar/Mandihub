@@ -1,0 +1,251 @@
+/* ── Testimonials ── */
+.testimonials {
+  padding: var(--section-pad);
+  background: var(--mandi-navy);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background decorative orbs */
+.testimonials__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.t-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+}
+
+.t-orb-1 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(230,57,70,0.35) 0%, transparent 70%);
+  top: -10%;
+  right: -5%;
+  animation: orbFloat1 14s ease-in-out infinite;
+}
+
+.t-orb-2 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(2,136,209,0.25) 0%, transparent 70%);
+  bottom: -10%;
+  left: 10%;
+  animation: orbFloat2 18s ease-in-out infinite;
+}
+
+/* ── Layout ── */
+.testimonials .container {
+  position: relative;
+  z-index: 1;
+}
+
+.testimonials__header {
+  margin-bottom: 2.5rem;
+}
+
+.testimonials__header .section-title {
+  color: var(--white);
+}
+
+/* ── Main Featured Testimonial ── */
+.testimonials__main {
+  margin-bottom: 2rem;
+}
+
+.testimonial-featured {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-2xl);
+  padding: 2.5rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--t-base) var(--ease);
+}
+
+/* Opening quote decor */
+.t-quote {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-family: Georgia, serif;
+  font-size: 8rem;
+  line-height: 1;
+  color: rgba(255,255,255,0.04);
+  user-select: none;
+  pointer-events: none;
+}
+
+.t-stars {
+  font-size: 1.1rem;
+  color: #F59E0B;
+  margin-bottom: 1.25rem;
+  letter-spacing: 2px;
+}
+
+.t-text {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.85);
+  line-height: 1.8;
+  margin-bottom: 1.75rem;
+  font-style: italic;
+}
+
+.t-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.t-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+  border: 2px solid rgba(255,255,255,0.15);
+}
+
+.t-name {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.t-role {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.1rem;
+}
+
+.t-tag {
+  display: inline-flex;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--r-full);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+/* Dot navigation */
+.t-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.t-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  border: none;
+  cursor: pointer;
+  transition: all var(--t-base) var(--ease-spring);
+}
+
+.t-dot.active {
+  background: var(--mandi-red);
+  width: 24px;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(230,57,70,0.6);
+}
+
+/* ── Side Cards Grid ── */
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 700px) {
+  .testimonials__grid { grid-template-columns: 1fr; }
+}
+
+.t-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--r-xl);
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all var(--t-base) var(--ease);
+}
+
+.t-card:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.t-card.highlight {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.18);
+}
+
+.t-card-stars {
+  font-size: 0.75rem;
+  color: #F59E0B;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.6rem;
+}
+
+.t-card-text {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.65;
+  margin-bottom: 0.875rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.t-card-author {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.t-card-avatar {
+  font-size: 1.2rem;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  flex-shrink: 0;
+}
+
+.t-card-name {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+}
+
+.t-card-role {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.45);
+}
